@@ -1,0 +1,11 @@
+Nerocielo, ébauche
+
+index.html      une section par futur bloc Kirby (commentaires « bloc : … »)
+css/style.css   couleurs et polices en variables, tout en haut
+img/            gravures originales (PNG transparents) et ciel.svg (vraies positions des étoiles)
+
+Goethe Fraktur : payante, donc pas incluse. Déposer le webfont dans fonts/goethe-fraktur.woff2
+et décommenter le @font-face en haut du CSS. En attendant : UnifrakturMaguntia.
+À compléter : chercher « a-completer » dans index.html.
+
+Licences : EB Garamond et UnifrakturMaguntia (SIL OFL 1.1). Données d'étoiles : d3-celestial (BSD 3 clauses, Olaf Frohn).

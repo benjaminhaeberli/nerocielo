@@ -1,0 +1,193 @@
+/* ==========================================================================
+   Nerocielo, ébauche
+   Jaune : la flamme. Violet et vert : l'Ombre. On descend, puis on arrive à la lumière.
+   ========================================================================== */
+
+/* Texte : EB Garamond (libre). */
+@font-face{font-family:"EB Garamond";src:url(../fonts/eb-garamond.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(../fonts/eb-garamond-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
+
+/* Titres : Goethe Fraktur. Déposer le fichier webfont acheté dans /fonts puis décommenter.
+@font-face{font-family:"Goethe Fraktur";src:url(../fonts/goethe-fraktur.woff2) format("woff2");font-display:swap}
+*/
+/* En attendant : UnifrakturMaguntia (libre). */
+@font-face{font-family:"UnifrakturMaguntia";src:url(../fonts/unifraktur.woff2) format("woff2");font-display:swap}
+
+:root{
+  color-scheme:dark;
+  --nuit:#0a090c;
+  --violet:#2b1746;
+  --violet-profond:#1a0e2c;
+  --lilas:#c3a9ea;
+  --vert:#0f3a2d;
+  --vert-clair:#9fd0b4;
+  --flamme:#f5d268;
+  --os:#efebdf;
+  --cendre:#b3aea6;
+
+  --titre:"Goethe Fraktur","UnifrakturMaguntia",serif;
+  --texte:"EB Garamond",Garamond,Georgia,serif;
+  --marge:max(6vw,20px);
+  --large:1180px;
+}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--nuit);color:var(--os);font:400 1.19rem/1.55 var(--texte);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--flamme);outline-offset:4px}
+h1,h2,h3{margin:0;font-family:var(--titre);font-weight:400;line-height:1.05}
+h2{font-size:clamp(2.7rem,7vw,4.6rem)}
+h3{font-size:2.1rem}
+p{margin:0;text-wrap:pretty}
+p+p{margin-top:1em}
+strong{font-weight:700}
+
+.bande{position:relative;padding:clamp(72px,11vw,150px) var(--marge)}
+.dedans{position:relative;max-width:var(--large);margin-inline:auto}
+.grain::before{content:"";position:absolute;inset:0;background:url(../img/grain.png);opacity:.5;pointer-events:none}
+.ornement{width:min(300px,70%);height:auto;fill:currentColor;color:var(--cendre)}
+
+.bouton{display:inline-block;padding:.72em 1.5em .78em;background:var(--flamme);color:var(--nuit);font-size:1.19rem;font-weight:600;text-decoration:none;border-radius:2px;transition:background .2s}
+.bouton:hover{background:var(--os)}
+
+/* Tout ce qui reste à écrire ensemble. Retirer la classe une fois le contenu validé. */
+.a-completer{border-bottom:1px dashed currentColor;font-style:italic;opacity:.85}
+
+/* --- Accueil ------------------------------------------------------------- */
+.accueil{--x:72%;--y:34%;position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+.ciel{position:absolute;inset:0;z-index:-2;background:url(../img/ciel.svg) 60% 40%/cover;opacity:.13}
+.ciel.eclaire{opacity:.95;-webkit-mask-image:radial-gradient(circle 46vmax at var(--x) var(--y),#000 0,rgba(0,0,0,.5) 34%,transparent 72%);mask-image:radial-gradient(circle 46vmax at var(--x) var(--y),#000 0,rgba(0,0,0,.5) 34%,transparent 72%)}
+.lueur{position:absolute;inset:0;z-index:-3;background:
+  linear-gradient(transparent 72%,var(--nuit)),
+  radial-gradient(circle 60vmax at var(--x) var(--y),rgba(245,210,104,.26),rgba(120,80,60,.10) 38%,transparent 70%),
+  radial-gradient(90vmax 70vmax at 0 100%,rgba(66,34,112,.75),transparent 70%),
+  radial-gradient(70vmax 60vmax at 100% 100%,rgba(15,70,52,.65),transparent 70%)}
+.entete{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px var(--marge)}
+.entete .marque{display:block;color:var(--os)}
+.entete .marque svg{height:58px;width:auto;fill:currentColor}
+.entete nav{display:flex;gap:clamp(18px,3vw,38px)}
+.entete nav a{text-decoration:none;padding:10px 0}
+.entete nav a:hover{text-decoration:underline}
+.accueil .scene{flex:1;width:100%;max-width:calc(var(--large) + 2*var(--marge));margin-inline:auto;padding-inline:var(--marge);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:end}
+.accueil .mots{align-self:center;padding-bottom:9vh}
+h1{font-size:clamp(4rem,11.5vw,10.2rem);line-height:.95;margin-left:-.03em}
+.accueil .devise{margin-top:.7em;font-size:clamp(1.55rem,2.9vw,2.35rem);line-height:1.22;font-style:italic;max-width:17em;text-wrap:balance}
+.accueil .metier{margin-top:.9em;color:var(--cendre)}
+.accueil .bouton{margin-top:1.7em}
+.bougie{position:relative;justify-self:center;align-self:end;height:min(70vh,740px);aspect-ratio:422/1243}
+.bougie img{width:100%;height:100%}
+.flamme{position:absolute;left:41.6%;bottom:99%;width:15%;transform:translateX(-50%);transform-origin:50% 100%;animation:vacille 4.2s ease-in-out infinite}
+@keyframes vacille{0%,100%{transform:translateX(-50%) scale(1,1) skewX(0)}22%{transform:translateX(-50%) scale(.95,1.05) skewX(1.4deg)}41%{transform:translateX(-50%) scale(1.03,.96) skewX(-1deg)}63%{transform:translateX(-50%) scale(.97,1.03) skewX(-1.8deg)}82%{transform:translateX(-50%) scale(1.02,.98) skewX(.8deg)}}
+
+/* --- Manifeste ----------------------------------------------------------- */
+.manifeste{background:linear-gradient(var(--nuit),var(--violet-profond) 55%,var(--violet));overflow:hidden}
+.manifeste .lune{position:absolute;right:max(-90px,-7vw);top:3%;width:min(40vw,460px)}
+.manifeste p{font-size:clamp(2rem,5.1vw,4rem);line-height:1.14;font-style:italic;color:var(--lilas);max-width:12.5em;text-wrap:balance}
+.manifeste p strong{color:var(--os)}
+.manifeste p+p{margin-top:1.1em}
+
+/* --- Approche ------------------------------------------------------------ */
+.approche{background:var(--violet)}
+.approche .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px clamp(32px,7vw,100px)}
+.approche .ornement{margin-top:26px;color:var(--lilas)}
+.approche .intro .corps{font-size:1.35rem;line-height:1.5}
+.nonpas{margin-top:1.6em;font-style:italic;font-size:1.6rem;line-height:1.35}
+.nonpas span{display:block;color:var(--lilas)}
+.ombre{margin:clamp(64px,9vw,120px) 0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(28px,6vw,90px);padding-block:clamp(28px,4vw,48px);border-block:1px solid rgba(195,169,234,.35)}
+.ombre h3{font-size:clamp(2.4rem,5.6vw,4rem);color:var(--lilas)}
+.ombre ul{margin:0;padding:0;list-style:none;font-size:clamp(1.55rem,3.2vw,2.3rem);line-height:1.25;font-style:italic;columns:2;column-gap:1.5em}
+.arcanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,34px)}
+.arcane{position:relative;padding:30px 26px 38px;background:var(--nuit);outline:1px solid rgba(239,235,223,.55);outline-offset:-10px;border-radius:4px;text-align:center}
+.arcane .image{height:270px;display:grid;place-items:center;margin-bottom:18px}
+.arcane img{max-height:230px;width:auto}
+.arcane p{margin:.55em auto 0;max-width:17em;color:var(--cendre)}
+
+/* --- Consultations ------------------------------------------------------- */
+.consultations{background:var(--vert)}
+.consultations .chapeau{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 60px;margin-bottom:clamp(44px,6vw,80px)}
+.consultations .chapeau p{max-width:25em;font-size:1.35rem;font-style:italic;color:var(--vert-clair)}
+.offre{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px clamp(32px,7vw,100px);align-items:center;padding-block:clamp(36px,5vw,64px);border-top:1px solid rgba(159,208,180,.35)}
+.offre:last-child{padding-bottom:0}
+.offre .visuel{display:grid;place-items:center}
+.offre h3{font-size:clamp(2.3rem,4.6vw,3.3rem);margin-bottom:.45em}
+.offre dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.35em 1.4em;margin:1.5em 0 0}
+.offre dt{color:var(--vert-clair)}
+.offre dd{margin:0}
+.offre .lien{display:inline-block;margin-top:1.4em;padding:8px 0;color:var(--flamme);font-weight:600}
+.roue{width:min(100%,430px);height:auto;fill:none;stroke:var(--os);stroke-linecap:round;stroke-linejoin:round}
+.roue .tourne{transform-origin:0 0;animation:tourne 240s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+
+/* --- À propos ------------------------------------------------------------ */
+.apropos{background:linear-gradient(var(--nuit),var(--nuit) 70%,var(--violet-profond))}
+.apropos .dedans{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:48px clamp(36px,8vw,120px);align-items:center}
+.miroir{justify-self:center;width:min(100%,340px)}
+.miroir svg{width:100%;height:auto;overflow:visible}
+.miroir figcaption{margin-top:18px;text-align:center;color:var(--cendre);font-size:1rem}
+.apropos h2{margin-bottom:.55em}
+.apropos .corps{font-size:1.35rem;line-height:1.5}
+.signature{margin-top:1.1em;font-family:var(--titre);font-size:2.1rem;line-height:1.1;color:var(--flamme)}
+
+/* --- Articles ------------------------------------------------------------ */
+.articles{background:var(--violet-profond)}
+.articles h2{margin-bottom:.7em}
+.algol{position:relative;background:var(--nuit);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-radius:4px;overflow:hidden}
+.algol .texte{padding:clamp(28px,4.5vw,60px);align-self:center}
+.algol h3{font-size:clamp(2.4rem,5vw,3.8rem);margin-bottom:.4em}
+.etat{margin-top:1.3em;color:var(--flamme);font-style:italic}
+.carte{width:100%;height:100%;min-height:380px;fill:none;stroke:var(--os);stroke-linecap:round;stroke-linejoin:round}
+.carte .l1{stroke-width:2;opacity:.95}
+.carte .l2{stroke-width:1;opacity:.32}
+.carte text{fill:var(--os);stroke:none;font:italic 23px var(--texte)}
+.carte .algol-etoile{stroke:var(--flamme);fill:var(--flamme)}
+.carte .algol-nom{fill:var(--flamme);font-size:34px;font-weight:600}
+/* Algol est une étoile double à éclipses : elle pâlit vraiment, tous les 2,87 jours. Ici, toutes les 8 secondes. */
+.carte .astre{transform-box:fill-box;transform-origin:center;animation:eclipse 8s ease-in-out infinite}
+@keyframes eclipse{0%,58%,100%{transform:scale(1);opacity:1}76%,82%{transform:scale(.5);opacity:.5}}
+.billet{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 40px;padding:30px 0;border-bottom:1px solid rgba(195,169,234,.35);text-decoration:none}
+.billet h3{font-size:clamp(1.9rem,3.6vw,2.6rem)}
+.billet p{color:var(--lilas);font-style:italic;font-size:1.3rem}
+.billet:hover h3{color:var(--flamme)}
+
+/* --- Réserver ------------------------------------------------------------ */
+.reserver{background:var(--flamme);color:var(--nuit);overflow:hidden}
+.reserver .dedans{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px clamp(36px,7vw,100px);align-items:end}
+.reserver h2{font-size:clamp(3.2rem,10vw,7.4rem)}
+.reserver .nuit{margin-top:.7em;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.25;font-style:italic;text-wrap:balance}
+.reserver .bouton{background:var(--nuit);color:var(--flamme);margin-top:1.5em}
+.reserver .bouton:hover{background:var(--violet)}
+.reserver ul{margin:.6em 0 0;padding-left:1.1em}
+.reserver :focus-visible{outline-color:var(--nuit)}
+
+.pied{padding:44px var(--marge);color:var(--cendre)}
+.pied .dedans{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px}
+.pied nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+.pied a{display:inline-block;padding:8px 0}
+.pied .nom{font-family:var(--titre);font-size:1.8rem;color:var(--os)}
+
+/* --- Mobile -------------------------------------------------------------- */
+@media(max-width:760px){
+  .accueil{--x:66%;--y:49%}
+  .entete nav a:not(.garde){display:none}
+  .accueil .scene{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start}
+  .accueil .mots{padding:10px 0 0;align-self:start}
+  h1{font-size:clamp(3.8rem,21vw,6.6rem)}
+  .accueil .bouton{margin-top:1.2em}
+  .bougie{height:auto;width:min(41vw,190px);justify-self:end;margin:104px 6vw -90px 0}
+  .manifeste{padding-bottom:84vw}
+  .manifeste .lune{top:auto;bottom:0;right:-6vw;width:62vw}
+  .approche .intro,.offre,.apropos .dedans,.algol,.reserver .dedans{grid-template-columns:minmax(0,1fr)}
+  .ombre{grid-template-columns:minmax(0,1fr)}
+  .ombre ul{columns:1}
+  .arcanes{grid-template-columns:minmax(0,1fr)}
+  .arcane{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 20px;align-items:center;text-align:left;padding:30px 26px 30px 28px}
+  .arcane .image{height:auto;margin:0;grid-row:span 2}
+  .arcane h3{align-self:end}.arcane p{margin:0;align-self:start}
+  .miroir{width:min(66%,260px)}
+  .algol .carte{order:-1;min-height:0;aspect-ratio:760/820;height:auto}
+}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
